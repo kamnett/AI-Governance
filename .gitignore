@@ -20,3 +20,6 @@ weaviatevenv/
 # Recipe specific
 recipes/weaviate/helpers/data/posters
 
+
+# AI Governance audit logs
+/logs/

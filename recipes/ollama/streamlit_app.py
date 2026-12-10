@@ -3,6 +3,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from uuid import uuid4
+from app.audit_logger import log_event
 from app.privacy import mask_pii
 from app.human_review import get_review_status, PENDING_REVIEW
 
@@ -65,15 +67,22 @@ def main():
             st.markdown(message["content"])
 
     if prompt := st.chat_input("Enter a prompt here..."):
+        request_id = str(uuid4())
+        log_event("USER_REQUEST_RECEIVED", request_id)
+
         original_prompt = prompt
         prompt = mask_pii(prompt)
 
         if original_prompt != prompt:
+            log_event("PII_MASKED", request_id)
+            log_event("GOVERNANCE_CONTROL_TRIGGERED", request_id)
             st.info("PII detected and masked.")
 
         review_status = get_review_status(prompt)
 
         if review_status == PENDING_REVIEW:
+            log_event("HUMAN_REVIEW_REQUESTED", request_id)
+            log_event("GOVERNANCE_CONTROL_TRIGGERED", request_id)
             st.warning("Status: PENDING_REVIEW")
             st.info("This request requires human review.")
             return
@@ -96,11 +105,13 @@ def main():
                     )
                 # stream response
                 response = st.write_stream(stream)
+                log_event("AI_RESPONSE_GENERATED", request_id)
             st.session_state.messages.append(
                 {"role": "assistant", "content": response})
 
         except Exception as e:
-            st.error(e, icon="⛔️")
+            log_event("AI_RESPONSE_FAILED", request_id)
+            st.error("AI response failed.", icon="⛔️")
 
 
 if __name__ == "__main__":
