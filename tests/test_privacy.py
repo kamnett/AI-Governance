@@ -7,7 +7,7 @@ class TestPrivacy(unittest.TestCase):
     def test_email(self):
         self.assertEqual(
             mask_pii("Email: john@example.com"),
-            "Email: WRONG"
+            "Email: [EMAIL]"
         )
 
     def test_phone(self):
