@@ -23,3 +23,6 @@ recipes/weaviate/helpers/data/posters
 
 # AI Governance audit logs
 /logs/
+
+__pycache__/
+*.pyc
