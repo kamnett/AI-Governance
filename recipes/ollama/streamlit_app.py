@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from app.privacy import mask_pii
+from app.human_review import get_review_status, PENDING_REVIEW
 
 import ollama
 import streamlit as st
@@ -69,6 +70,13 @@ def main():
 
         if original_prompt != prompt:
             st.info("PII detected and masked.")
+
+        review_status = get_review_status(prompt)
+
+        if review_status == PENDING_REVIEW:
+            st.warning("Status: PENDING_REVIEW")
+            st.info("This request requires human review.")
+            return
 
         try:
             st.session_state.messages.append(
