@@ -1,0 +1,7 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+R01,Sensitive Information Disclosure,High,High,High,Mask email addresses and phone numbers before model processing,Data Protection Officer
+R02,Prompt Injection,High,Medium,High,Define input validation and model usage restrictions,AI Security Engineer
+R03,Incorrect AI-generated Responses,High,High,High,Display AI disclaimers and require human review for sensitive decisions,AI Developer
+R04,Lack of Human Oversight,Medium,High,High,Implement human review and PENDING_REVIEW status,AI Governance Manager
+R05,Unauthorized Data Access,Low,High,Medium,Restrict access to local application and audit logs,Security Administrator
+R06,Lack of Audit Logging,High,Medium,High,Record governance events with timestamps and request identifiers,Security Engineer
