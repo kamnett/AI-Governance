@@ -1,3 +1,10 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from app.privacy import mask_pii
+
 import ollama
 import streamlit as st
 from openai import OpenAI
@@ -57,6 +64,12 @@ def main():
             st.markdown(message["content"])
 
     if prompt := st.chat_input("Enter a prompt here..."):
+        original_prompt = prompt
+        prompt = mask_pii(prompt)
+
+        if original_prompt != prompt:
+            st.info("PII detected and masked.")
+
         try:
             st.session_state.messages.append(
                 {"role": "user", "content": prompt})
