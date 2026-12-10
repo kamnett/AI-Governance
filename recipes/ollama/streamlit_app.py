@@ -38,6 +38,11 @@ def main():
     The main function that runs the application.
     """
     st.subheader("Streamlit Ollama Chatbot", divider="red", anchor=False)
+    st.caption(
+        "AI-generated responses may contain errors. "
+        "Sensitive decisions require human review."
+    )
+
 
     client = OpenAI(
         base_url="http://localhost:11434/v1",
